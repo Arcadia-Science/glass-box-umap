@@ -14,17 +14,13 @@ If it's not, install it:
 curl -LsSf https://astral.sh/uv/install.sh | sh
 ```
 
-Then clone the repository and install the project with all development dependencies:
+Clone the repository and install the development tools and documentation dependencies. uv automatically selects the Python version pinned by the project. The `dev` group includes the test dependencies.
 
 ```bash
 git clone https://github.com/Arcadia-Science/glass-box-umap.git
 cd glass-box-umap
 uv sync --extra plotting --group dev --group docs
 ```
-
-:::{important}
-It's essential that you include the `--extra` and `--group` parameters.
-:::
 
 This creates a virtual environment in `.venv` and installs all dependencies. The package itself is automatically installed in editable mode.
 
@@ -66,10 +62,16 @@ make pre-commit
 
 ## Testing
 
-We use `pytest` for testing. Tests are in the `glass_box_umap/tests/` subpackage. To run the tests:
+Run the full test suite in your development environment.
 
 ```bash
 make test
+```
+
+You can test any supported version locally without changing your development environment. This example uses the minimum supported version, Python 3.10.
+
+```bash
+uv run --isolated --locked --python 3.10 --no-dev --group test --extra plotting pytest
 ```
 
 ## Managing dependencies
@@ -84,6 +86,12 @@ To add a development dependency:
 
 ```bash
 uv add --group dev some-dev-package
+```
+
+Use the `test` group for packages needed to run the test suite on all supported Python versions.
+
+```bash
+uv add --group test some-test-package
 ```
 
 To update a dependency:

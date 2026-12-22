@@ -91,7 +91,8 @@ To install Glass Box UMAP from source, clone the repository and install it with 
 ```bash
 git clone https://github.com/Arcadia-Science/glass-box-umap.git
 cd glass-box-umap
-uv sync
+uv sync --no-dev
 ```
 
-For developers/contributors, add the flags `--extra plotting --group dev --group docs` and see [Contributing](../meta/contributing.md).
+To choose a Python version, add `--python` to the sync command (for example, `uv sync --no-dev --python 3.10`).
+To set up the development environment or build the docs, see [Contributing](../meta/contributing.md).
