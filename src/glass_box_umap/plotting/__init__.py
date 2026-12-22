@@ -5,7 +5,7 @@ for req in get_plotting_requirements():
 
 from bokeh.io import output_notebook, show
 
-from .bokeh import LiveEmbeddingCallback, plot_embedding
+from .bokeh import LiveEmbeddingCallback, plot_embedding, save_embedding
 from .mpl import plot_embedding_static
 
 __all__ = [
@@ -13,5 +13,6 @@ __all__ = [
     "output_notebook",
     "plot_embedding",
     "plot_embedding_static",
+    "save_embedding",
     "show",
 ]

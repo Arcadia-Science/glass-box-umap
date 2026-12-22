@@ -60,7 +60,7 @@ class ScatterArtifacts:
 
 
 def _base_figure(output_backend: OutputBackend) -> figure:
-    tools = "pan,wheel_zoom,box_zoom,reset,lasso_select,box_select"
+    tools = "pan,wheel_zoom,box_zoom,reset,lasso_select,box_select,save"
     return figure(
         title="Embedding — lasso or box-select to filter",
         sizing_mode="stretch_both",

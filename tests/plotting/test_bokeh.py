@@ -1,6 +1,11 @@
+import re
+from pathlib import Path
+
 import numpy as np
 import pytest
+from bokeh.models import SaveTool
 from glass_box_umap.jacobian import reduce_contributions
+from glass_box_umap.plotting import plot_embedding, save_embedding
 from glass_box_umap.plotting.bokeh._data import (
     BarViews,
     TopFeatures,
@@ -157,3 +162,23 @@ def test_precompute_top_features_handles_single_winner():
     assert names_by_rank == ["only"]
     np.testing.assert_array_equal(sample_rank, np.zeros(3, dtype=sample_rank.dtype))
     np.testing.assert_array_equal(top_kept_idx, np.zeros(3, dtype=top_kept_idx.dtype))
+
+
+def test_plot_embedding_has_save_tool():
+    Z, contributions, *_ = _make_inputs()
+    plot = plot_embedding(Z, contributions)
+    assert any(plot.select({"type": SaveTool}))
+
+
+def test_save_embedding_writes_self_contained_html(tmp_path: Path):
+    Z, contributions, feature_names, _ = _make_inputs()
+    plot = plot_embedding(Z, contributions, feature_names=feature_names)
+
+    path = save_embedding(plot, tmp_path / "embedding.html", title="Größe")
+
+    assert path == (tmp_path / "embedding.html").resolve()
+    html = path.read_text(encoding="utf-8")
+    assert "<title>Größe</title>" in html
+    assert "g_0" in html
+    # Nothing may be fetched at view time, or the file breaks offline.
+    assert not re.search(r"<(?:script|link)[^>]*\b(?:src|href)=", html)
