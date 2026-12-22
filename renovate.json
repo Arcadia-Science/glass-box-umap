@@ -14,6 +14,19 @@
       "enabled": false
     },
     {
+      "description": "Review PyTorch upgrades manually across the Linux CUDA 12.1 and CPU indexes.",
+      "matchManagers": ["pep621"],
+      "matchPackageNames": ["torch"],
+      "enabled": false
+    },
+    {
+      "description": "Respect myst-parser 4.0.1's docutils bound until the docs stack is upgraded.",
+      "matchManagers": ["pep621"],
+      "matchPackageNames": ["docutils"],
+      "matchCurrentVersion": "<0.22",
+      "allowedVersions": "<0.22"
+    },
+    {
       "description": "Preserve lower bounds for users of the published library.",
       "matchManagers": ["pep621"],
       "rangeStrategy": "widen"
@@ -31,6 +44,15 @@
       "matchUpdateTypes": ["patch", "minor"],
       "groupName": "documentation dependencies",
       "groupSlug": "docs",
+      "dependencyDashboardApproval": true
+    },
+    {
+      "description": "Keep Sphinx and MyST on separate branches even when security alerts override the group name.",
+      "matchManagers": ["pep621"],
+      "matchPackageNames": ["sphinx", "sphinx-*", "sphinxcontrib-*", "myst-*", "furo", "docutils"],
+      "additionalBranchPrefix": "sphinx-",
+      "groupName": "Sphinx dependencies",
+      "groupSlug": "dependencies",
       "dependencyDashboardApproval": true
     },
     {
