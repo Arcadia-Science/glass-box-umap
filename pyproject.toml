@@ -60,7 +60,7 @@ dev = [
     "ipdb==0.13.13",
     "pre-commit==4.5.0",
     "pyright==1.1.407",
-    "pytest==9.0.1",
+    "pytest==9.0.3",
     "ruff==0.14.7",
     "typer==0.20.0",
 ]
@@ -76,7 +76,7 @@ docs = [
     "sphinx-autobuild==2024.10.3",
     "sphinx-togglebutton==0.3.2",
     "astroid==3.3.11",
-    "jupyterlab==4.2.5",
+    "jupyterlab==4.5.11",
     "matplotlib==3.9.2",
     "sphinx-paramlinks==0.6.0",
     "seaborn==0.13.2",
