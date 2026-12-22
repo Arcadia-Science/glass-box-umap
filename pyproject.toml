@@ -56,11 +56,12 @@ torch = [
 ]
 
 [dependency-groups]
+test = ["pytest==9.0.3"]
 dev = [
+    { include-group = "test" },
     "ipdb==0.13.13",
     "pre-commit==4.5.0",
     "pyright==1.1.407",
-    "pytest==9.0.3",
     "ruff==0.14.7",
     "typer==0.20.0",
 ]
@@ -87,6 +88,10 @@ docs = [
     "pillow>=10.0",
     "ipywidgets>=8.0",
 ]
+
+[tool.uv.dependency-groups]
+dev = { requires-python = "==3.13.*" }
+docs = { requires-python = "==3.13.*" }
 
 [tool.ruff]
 # The directories to consider when resolving first- vs. third-party imports.
