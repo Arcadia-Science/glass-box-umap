@@ -1,0 +1,47 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "schedule": ["* 0-5 1 * *"],
+  "prConcurrentLimit": 3,
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": ["* 0-5 1 * *"]
+  },
+  "packageRules": [
+    {
+      "description": "Manage the supported Python versions and development interpreter by hand.",
+      "matchPackageNames": ["python"],
+      "enabled": false
+    },
+    {
+      "description": "Preserve lower bounds for users of the published library.",
+      "matchManagers": ["pep621"],
+      "rangeStrategy": "widen"
+    },
+    {
+      "matchUpdateTypes": ["patch", "minor"],
+      "groupName": "all non-major dependencies",
+      "groupSlug": "all-non-major"
+    },
+    {
+      "description": "Review updates to the pinned docs environment separately on the dashboard.",
+      "matchManagers": ["pep621"],
+      "matchDepTypes": ["dependency-groups"],
+      "matchJsonata": ["managerData.depGroup = 'docs'"],
+      "matchUpdateTypes": ["patch", "minor"],
+      "groupName": "documentation dependencies",
+      "groupSlug": "docs",
+      "dependencyDashboardApproval": true
+    },
+    {
+      "matchUpdateTypes": ["major"],
+      "dependencyDashboardApproval": true
+    }
+  ],
+  "vulnerabilityAlerts": {
+    "groupName": "security updates",
+    "groupSlug": "security-updates",
+    "labels": ["security"],
+    "prConcurrentLimit": 2
+  }
+}
