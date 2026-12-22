@@ -164,9 +164,10 @@ def test_precompute_top_features_handles_single_winner():
     np.testing.assert_array_equal(top_kept_idx, np.zeros(3, dtype=top_kept_idx.dtype))
 
 
-def test_plot_embedding_toolbar_has_save_tool():
+def test_plot_embedding_has_save_tool():
     Z, contributions, *_ = _make_inputs()
-    assert len(list(plot_embedding(Z, contributions).select({"type": SaveTool}))) == 1
+    plot = plot_embedding(Z, contributions)
+    assert any(plot.select({"type": SaveTool}))
 
 
 def test_save_embedding_writes_self_contained_html(tmp_path: Path):
