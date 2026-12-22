@@ -1,6 +1,6 @@
 # Installation
 
-The minimum supported Python version is 3.10. See [Glass Box UMAP on PyPI](https://pypi.org/project/glass-box-umap/) for the full range of supported versions.
+Glass Box UMAP is available on the [Python Package Index (PyPI)](https://pypi.org/project/glass-box-umap/).
 
 :::{admonition} PyTorch Dependency
 :class: warning

@@ -68,8 +68,6 @@ Run the full test suite in your development environment.
 make test
 ```
 
-To keep CI costs down, we test the oldest and newest supported Python versions on each platform. We also support all versions in between.
-
 You can test any supported version locally without changing your development environment. This example uses the minimum supported version, Python 3.10.
 
 ```bash
