@@ -114,7 +114,9 @@ def plot_embedding(
     Returns:
         A Bokeh layout — color-by controls + scatter on the left, linked bar
         chart with view toggle on the right. Pass it to :func:`bokeh.io.show`
-        or :func:`bokeh.io.save`.
+        to display it, or to :func:`save_embedding` to export it as a
+        self-contained HTML file. The save button in the scatter's toolbar
+        downloads the scatter as a PNG.
     """
     validate_shapes(
         Z,

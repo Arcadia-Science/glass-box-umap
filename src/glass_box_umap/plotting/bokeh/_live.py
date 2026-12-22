@@ -2,7 +2,6 @@ import threading
 import warnings
 from collections.abc import Callable
 from datetime import datetime
-from pathlib import Path
 
 import numpy as np
 import pytorch_lightning as pl
@@ -10,7 +9,6 @@ import torch
 from bokeh.application import Application
 from bokeh.application.handlers import FunctionHandler
 from bokeh.document import Document
-from bokeh.embed import file_html
 from bokeh.layouts import column, row
 from bokeh.models import (
     Button,
@@ -26,13 +24,13 @@ from bokeh.models import (
 )
 from bokeh.models.layouts import Column
 from bokeh.plotting import figure
-from bokeh.resources import INLINE
 from bokeh.server.server import Server
 from bokeh.util.warnings import BokehUserWarning
 from numpy.typing import NDArray
 from tornado.ioloop import IOLoop
 
 from ._colors import pick_palette
+from ._export import save_embedding
 from ._hover import _HOVER_IMAGE_KEY, _to_hover_uri
 from ._scatter import OutputBackend
 
@@ -322,9 +320,7 @@ class LiveEmbeddingCallback(pl.Callback):
         losses_snapshot = list(self.losses)
         layout, _, _ = self._build_layout(frames_snapshot, losses_snapshot, is_live=False)
         timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-        filename = Path(f"glassbox_live_{timestamp}.html").resolve()
-        html = file_html(layout, INLINE, title="Glass Box UMAP")
-        filename.write_text(html)
+        filename = save_embedding(layout, f"glassbox_live_{timestamp}.html")
         print(f"Saved {filename}")
 
     def _doc_handler(self, doc: Document) -> None:
