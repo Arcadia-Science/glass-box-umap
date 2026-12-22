@@ -14,7 +14,7 @@ If it's not, install it:
 curl -LsSf https://astral.sh/uv/install.sh | sh
 ```
 
-The development tools and documentation require Python 3.13. uv selects this version automatically when you work in the repository. The `dev` group includes the test dependencies.
+Clone the repository and install the development tools and documentation dependencies. uv automatically selects the Python version pinned by the project. The `dev` group includes the test dependencies.
 
 ```bash
 git clone https://github.com/Arcadia-Science/glass-box-umap.git
@@ -62,13 +62,15 @@ make pre-commit
 
 ## Testing
 
-Run the test suite in your development environment with the following command.
+Run the full test suite in your development environment.
 
 ```bash
 make test
 ```
 
-CI tests the library and the plotting extra on Python 3.10 and 3.13. To run the Python 3.10 tests locally, use an isolated environment so your development environment stays on Python 3.13.
+To keep CI costs down, we test the oldest and newest supported Python versions on each platform. We also support all versions in between.
+
+You can test any supported version locally without changing your development environment. This example uses the minimum supported version, Python 3.10.
 
 ```bash
 uv run --isolated --locked --python 3.10 --no-dev --group test --extra plotting pytest

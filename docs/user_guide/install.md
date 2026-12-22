@@ -1,6 +1,6 @@
 # Installation
 
-Glass Box UMAP is available on the [Python Package Index (PyPI)](https://pypi.org/project/glass-box-umap/).
+The minimum supported Python version is 3.10. See [Glass Box UMAP on PyPI](https://pypi.org/project/glass-box-umap/) for the full range of supported versions.
 
 :::{admonition} PyTorch Dependency
 :class: warning
@@ -94,5 +94,5 @@ cd glass-box-umap
 uv sync --no-dev
 ```
 
-The library supports Python 3.10 through 3.13. To choose an interpreter, add a flag such as `--python 3.10`.
-For the Python 3.13 development and documentation environment, see [Contributing](../meta/contributing.md).
+To choose a Python version, add `--python` to the sync command (for example, `uv sync --no-dev --python 3.10`).
+To set up the development environment or build the docs, see [Contributing](../meta/contributing.md).
