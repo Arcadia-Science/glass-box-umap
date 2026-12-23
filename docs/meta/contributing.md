@@ -68,10 +68,10 @@ Run the full test suite in your development environment.
 make test
 ```
 
-You can test any supported version locally without changing your development environment. This example uses the minimum supported version, Python 3.10.
+You can test any supported version locally without changing your development environment. This example uses the minimum supported version, Python 3.11.
 
 ```bash
-uv run --isolated --locked --python 3.10 --no-dev --group test --extra plotting pytest
+uv run --isolated --locked --python 3.11 --no-dev --group test --extra plotting pytest
 ```
 
 ## Managing dependencies

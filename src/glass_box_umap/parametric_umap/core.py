@@ -3,7 +3,7 @@ import tempfile
 from contextlib import ExitStack
 from dataclasses import asdict, dataclass, field, fields
 from pathlib import Path
-from typing import Any, cast
+from typing import Any, Self, cast
 
 import numpy as np
 import pytorch_lightning as pl
@@ -13,7 +13,6 @@ from pytorch_lightning.callbacks import ModelCheckpoint
 from pytorch_lightning.loggers import TensorBoardLogger
 from sklearn.decomposition import PCA
 from torch import Tensor
-from typing_extensions import Self
 
 from ..utils import device_to_lightning_acceleration_config, get_default_device
 from ._equality import parametric_umap_equal
