@@ -17,7 +17,7 @@ authors = [
 ]
 readme = "README.md"
 license = {text = "MIT"}
-requires-python = ">=3.10,<3.14"
+requires-python = ">=3.11,<3.15"
 dependencies = [
     "numpy>=1.26.4,<3",
     "pandas>=2.2.3,<3",
@@ -45,13 +45,13 @@ url = "https://download.pytorch.org/whl/cpu"
 explicit = true
 
 [[tool.uv.index]]
-name = "pytorch-cu121"
-url = "https://download.pytorch.org/whl/cu121"
+name = "pytorch-cu126"
+url = "https://download.pytorch.org/whl/cu126"
 explicit = true
 
 [tool.uv.sources]
 torch = [
-    { index = "pytorch-cu121", marker = "sys_platform == 'linux'" },
+    { index = "pytorch-cu126", marker = "sys_platform == 'linux'" },
     { index = "pytorch-cpu", marker = "sys_platform != 'linux'" },
 ]
 
@@ -78,7 +78,7 @@ docs = [
     "sphinx-togglebutton==0.3.2",
     "astroid==3.3.11",
     "jupyterlab==4.5.11",
-    "matplotlib==3.9.2",
+    "matplotlib==3.11.2",
     "sphinx-paramlinks==0.6.0",
     "seaborn==0.13.2",
     "anndata==0.11.4",

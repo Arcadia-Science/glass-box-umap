@@ -94,5 +94,5 @@ cd glass-box-umap
 uv sync --no-dev
 ```
 
-To choose a Python version, add `--python` to the sync command (for example, `uv sync --no-dev --python 3.10`).
+To choose a Python version, add `--python` to the sync command (for example, `uv sync --no-dev --python 3.11`).
 To set up the development environment or build the docs, see [Contributing](../meta/contributing.md).
