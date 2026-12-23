@@ -39,12 +39,6 @@ plotting = [
     "pillow>=10.0",
 ]
 
-[tool.uv]
-# The docs pin Matplotlib 3.9.2, which has no Python 3.14 wheels.
-constraint-dependencies = [
-    "matplotlib>=3.10.7 ; python_version >= '3.14'",
-]
-
 [[tool.uv.index]]
 name = "pytorch-cpu"
 url = "https://download.pytorch.org/whl/cpu"
@@ -84,7 +78,7 @@ docs = [
     "sphinx-togglebutton==0.3.2",
     "astroid==3.3.11",
     "jupyterlab==4.5.11",
-    "matplotlib==3.9.2",
+    "matplotlib==3.11.2",
     "sphinx-paramlinks==0.6.0",
     "seaborn==0.13.2",
     "anndata==0.11.4",
