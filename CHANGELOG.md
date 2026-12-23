@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- [#53](https://github.com/Arcadia-Science/glass-box-umap/pull/53) Added a changelog to the repository and documentation.
 - [#52](https://github.com/Arcadia-Science/glass-box-umap/pull/52) Added support for Python 3.14 and dropped Python 3.10, bringing the supported range to 3.11–3.14. Switched the Linux uv environment to PyTorch’s CUDA 12.6 builds.
 - [#50](https://github.com/Arcadia-Science/glass-box-umap/pull/50) Split test dependencies into their own group so CI can test the package independently of the Python version used for development and documentation.
 - [#49](https://github.com/Arcadia-Science/glass-box-umap/pull/49) Separated Sphinx updates from other Renovate updates, reserved PyTorch upgrades for manual review, and required CI tests to use the lockfile.
