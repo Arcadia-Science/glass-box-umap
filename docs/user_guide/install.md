@@ -9,6 +9,8 @@ Glass Box UMAP requires [PyTorch](https://pytorch.org/).
 
 * **Existing Install:** We respect and utilize any compatible version of PyTorch already found in your environment.
 * **New Install:** If PyTorch is missing, a compatible version will be automatically installed.
+
+PyTorch 2.15 and later require macOS 15 or later for GPU acceleration with MPS. On older versions of macOS, Glass Box UMAP defaults to CPU when using these PyTorch releases.
 :::
 
 ## With uv
