@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+[Changes since v0.2.0](https://github.com/Arcadia-Science/glass-box-umap/compare/v0.2.0...main)
+
+## v0.2.0 — 2026-12-28
+
 - [#54](https://github.com/Arcadia-Science/glass-box-umap/pull/54) Extended the Python version range to 3.15 and moved pandas from the package requirements to the documentation dependencies. On macOS versions earlier than 15, Glass Box UMAP now defaults to CPU with PyTorch 2.15 or later.
 - [#53](https://github.com/Arcadia-Science/glass-box-umap/pull/53) Added a changelog to the repository and documentation.
 - [#52](https://github.com/Arcadia-Science/glass-box-umap/pull/52) Added support for Python 3.14 and dropped Python 3.10, bringing the supported range to 3.11–3.14. Switched the Linux uv environment to PyTorch’s CUDA 12.6 builds.
@@ -17,7 +21,7 @@
 - [#20](https://github.com/Arcadia-Science/glass-box-umap/pull/20) Fixed the README links to the installation and basic usage guides.
 - [#14](https://github.com/Arcadia-Science/glass-box-umap/pull/14) Added citation metadata so GitHub can show how to cite Glass Box UMAP.
 
-[All changes since v0.1.0](https://github.com/Arcadia-Science/glass-box-umap/compare/v0.1.0...main)
+[All changes since v0.1.0](https://github.com/Arcadia-Science/glass-box-umap/compare/v0.1.0...v0.2.0)
 
 ## v0.1.0 — 2026-05-16
 
