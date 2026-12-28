@@ -1,6 +1,8 @@
+import platform
 from typing import cast
 
 import torch
+from packaging.version import Version
 from pytorch_lightning.accelerators import Accelerator, AcceleratorRegistry
 
 
@@ -9,6 +11,13 @@ def get_default_device() -> torch.device:
     if torch.cuda.is_available():
         return torch.device("cuda")
     if torch.backends.mps.is_available():
+        # PyTorch 2.15+ can report MPS as available on unsupported macOS versions.
+        # https://github.com/pytorch/pytorch/issues/204594
+        if (
+            Version(torch.__version__).release >= (2, 15)
+            and Version(platform.mac_ver()[0]).major < 15
+        ):
+            return torch.device("cpu")
         return torch.device("mps")
     return torch.device("cpu")
 
