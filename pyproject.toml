@@ -17,7 +17,7 @@ authors = [
 ]
 readme = "README.md"
 license = {text = "MIT"}
-requires-python = ">=3.10,<3.14"
+requires-python = ">=3.11,<3.15"
 dependencies = [
     "numpy>=1.26.4,<3",
     "pandas>=2.2.3,<3",
@@ -45,22 +45,23 @@ url = "https://download.pytorch.org/whl/cpu"
 explicit = true
 
 [[tool.uv.index]]
-name = "pytorch-cu121"
-url = "https://download.pytorch.org/whl/cu121"
+name = "pytorch-cu126"
+url = "https://download.pytorch.org/whl/cu126"
 explicit = true
 
 [tool.uv.sources]
 torch = [
-    { index = "pytorch-cu121", marker = "sys_platform == 'linux'" },
+    { index = "pytorch-cu126", marker = "sys_platform == 'linux'" },
     { index = "pytorch-cpu", marker = "sys_platform != 'linux'" },
 ]
 
 [dependency-groups]
+test = ["pytest==9.0.3"]
 dev = [
+    { include-group = "test" },
     "ipdb==0.13.13",
     "pre-commit==4.5.0",
     "pyright==1.1.407",
-    "pytest==9.0.3",
     "ruff==0.14.7",
     "typer==0.20.0",
 ]
@@ -77,7 +78,7 @@ docs = [
     "sphinx-togglebutton==0.3.2",
     "astroid==3.3.11",
     "jupyterlab==4.5.11",
-    "matplotlib==3.9.2",
+    "matplotlib==3.11.2",
     "sphinx-paramlinks==0.6.0",
     "seaborn==0.13.2",
     "anndata==0.11.4",
@@ -87,6 +88,10 @@ docs = [
     "pillow>=10.0",
     "ipywidgets>=8.0",
 ]
+
+[tool.uv.dependency-groups]
+dev = { requires-python = "==3.13.*" }
+docs = { requires-python = "==3.13.*" }
 
 [tool.ruff]
 # The directories to consider when resolving first- vs. third-party imports.

@@ -48,6 +48,7 @@ For a detailed explanation of the methodology, see the [Methodology](resources/m
    :caption: Meta
 
    meta/citation
+   meta/changelog
    meta/contributing
    meta/license
 ```
